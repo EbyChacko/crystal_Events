@@ -359,7 +359,7 @@ const Users = () => {
                                                     <label className="block text-gray-400 text-sm font-medium mb-2">Profit Share (%)</label>
                                                     <input type="number" name="profit_percentage" value={formData.profit_percentage} onChange={handleChange}
                                                         className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-mustard-gold/50 focus:border-mustard-gold/50 placeholder-gray-600 transition-all"
-                                                        placeholder="e.g. 50" min="0" max="100" step="0.01" />
+                                                        placeholder="e.g. 16.6666666667" min="0" max="100" step="any" />
                                                     <p className="text-xs text-gray-500 mt-1">Percentage of net profit allocated to this owner</p>
                                                 </motion.div>
                                             )}

@@ -41,3 +41,23 @@ export const firstName = (s) =>
     staffName(s).split(' ')[0];
 
 export const receiptViewUrl = (url) => url || null;
+
+// Split an amount by each owner's own profit percentage, rounded to cents.
+// Mirrors _allocate_profit_shares in the backend: nothing is scaled; the total is
+// amount × (sum of percentages) / 100 rounded to the cent, and cents lost to rounding go to
+// the owners with the largest remainders so the shares add up exactly. Returns shares in input order.
+export const allocateProfitShares = (amount, percentages) => {
+    const pcts = percentages.map(p => parseFloat(p) || 0);
+    const totalPct = pcts.reduce((a, b) => a + b, 0);
+    if (!pcts.length || totalPct <= 0) return pcts.map(() => 0);
+    const amt = parseFloat(amount) || 0;
+    const targetCents = Math.round(Math.abs(amt) * totalPct);
+    const exactCents = pcts.map(p => Math.abs(amt) * p);
+    const cents = exactCents.map(e => Math.floor(e + 1e-7));
+    let leftover = targetCents - cents.reduce((a, b) => a + b, 0);
+    const order = pcts.map((_, i) => i)
+        .sort((a, b) => (exactCents[b] - cents[b]) - (exactCents[a] - cents[a]) || pcts[b] - pcts[a]);
+    for (const i of order) { if (leftover <= 0) break; cents[i] += 1; leftover -= 1; }
+    const sign = amt < 0 ? -1 : 1;
+    return cents.map(c => sign * c / 100);
+};

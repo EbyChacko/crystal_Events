@@ -283,7 +283,7 @@ class UserProfile(models.Model):
     can_manage_assets = models.BooleanField(default=False, help_text="Allow user to view the asset inventory")
     can_add_asset = models.BooleanField(default=False, help_text="Allow user to add, edit, and delete assets")
     is_owner = models.BooleanField(default=False, db_index=True, help_text="Company owner — included in profit distribution")
-    profit_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0, help_text="Percentage of net profit allocated to this owner")
+    profit_percentage = models.DecimalField(max_digits=15, decimal_places=10, default=0, help_text="Percentage of net profit allocated to this owner")
     email_notifications = models.BooleanField(default=True, help_text="Receive email when a new contact message is received")
     notify_new_event = models.BooleanField(default=True, help_text="Receive email when a new event is created")
     notify_quote_accepted = models.BooleanField(default=True, help_text="Receive email when a quote is accepted")

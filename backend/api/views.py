@@ -2339,6 +2339,36 @@ def _calculate_financials():
     return total_income, total_expense, net_profit
 
 
+def _allocate_profit_shares(amount, percentages):
+    """Split ``amount`` by each owner's own profit percentage, rounded to cents.
+
+    Each owner gets ``amount * pct / 100``; nothing is scaled. The total paid out is
+    ``amount * (sum of percentages) / 100`` rounded to the cent (so 6 x 16.6666666667%
+    pays out the full amount), and the cents lost to rounding go to the owners with
+    the largest remainders, so the shares add up to that total exactly.
+    Returns a list of Decimal shares in input order.
+    """
+    from decimal import Decimal, ROUND_DOWN
+
+    cent = Decimal('0.01')
+    hundred = Decimal('100')
+    amount = Decimal(amount)
+    pcts = [Decimal(p or 0) for p in percentages]
+    total_pct = sum(pcts, Decimal('0'))
+    if not pcts or total_pct <= 0:
+        return [Decimal('0.00') for _ in pcts]
+
+    sign = Decimal('-1') if amount < 0 else Decimal('1')
+    target = (abs(amount) * total_pct / hundred).quantize(cent)
+    exact = [abs(amount) * p / hundred for p in pcts]
+    shares = [e.quantize(cent, rounding=ROUND_DOWN) for e in exact]
+    leftover_cents = int(((target - sum(shares, Decimal('0'))) / cent).to_integral_value())
+    order = sorted(range(len(pcts)), key=lambda i: (exact[i] - shares[i], pcts[i]), reverse=True)
+    for i in order[:max(leftover_cents, 0)]:
+        shares[i] += cent
+    return [s * sign for s in shares]
+
+
 class ProfitDistributionView(APIView):
     """Returns total profit (income - expenses) and per-owner distribution."""
     permission_classes = [permissions.IsAuthenticated]
@@ -2349,10 +2379,11 @@ class ProfitDistributionView(APIView):
         total_income, total_expense, net_profit = _calculate_financials()
 
         owners = User.objects.filter(profile__is_owner=True).select_related('profile')
+        owners = list(owners)
+        shares = _allocate_profit_shares(net_profit, [o.profile.profit_percentage for o in owners])
         distribution = []
-        for owner in owners:
+        for owner, share in zip(owners, shares):
             pct = owner.profile.profit_percentage or Decimal('0')
-            share = (net_profit * pct / Decimal('100')).quantize(Decimal('0.01'))
             distribution.append({
                 'id': owner.id,
                 'name': f"{owner.first_name} {owner.last_name}".strip() or owner.username,
@@ -2402,10 +2433,12 @@ class SplitProfitView(APIView):
         paid_back_at = timezone.now() if mark_as_paid else None
         reason = f'Profit Payout – {today.strftime("%d %b %Y")}'
 
+        owners = list(owners)
+        shares = _allocate_profit_shares(amount, [o.profile.profit_percentage for o in owners])
+        if sum(shares) > amount:
+            return Response({'error': 'Owner profit percentages add up to more than 100%. Please correct them before splitting.'}, status=status.HTTP_400_BAD_REQUEST)
         created = []
-        for owner in owners:
-            pct = owner.profile.profit_percentage or Decimal('0')
-            share = (amount * pct / Decimal('100')).quantize(Decimal('0.01'))
+        for owner, share in zip(owners, shares):
             if share <= 0:
                 continue
             exp = Expense.objects.create(

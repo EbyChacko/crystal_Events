@@ -12,7 +12,7 @@ import Pagination from '../../components/admin/Pagination';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../utils/constants';
 import { inputClass, selectClass } from '../../utils/classes';
 import { validateFile } from '../../utils/validation';
-import { receiptViewUrl } from '../../utils/formatters';
+import { receiptViewUrl, allocateProfitShares } from '../../utils/formatters';
 import usePagination from '../../hooks/usePagination';
 
 const StatCard = ({ icon, label, value, sub, delay, isPositive }) => (
@@ -1066,18 +1066,21 @@ const Financials = () => {
                                     <div className="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
                                         <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-4 py-2.5 border-b border-white/10">Distribution Preview</p>
                                         <div className="divide-y divide-white/5">
-                                            {profitData.distribution.map(owner => {
-                                                const share = ((parseFloat(splitAmount) || 0) * owner.profit_percentage / 100).toFixed(2);
+                                            {(() => {
+                                                const previewShares = allocateProfitShares(splitAmount, profitData.distribution.map(o => o.profit_percentage));
+                                                return profitData.distribution.map((owner, idx) => {
+                                                const share = previewShares[idx];
                                                 return (
                                                     <div key={owner.id} className="flex justify-between items-center px-4 py-3">
                                                         <div>
                                                             <p className="text-sm font-medium text-white">{owner.name}</p>
                                                             <p className="text-xs text-gray-500">{owner.profit_percentage}% share</p>
                                                         </div>
-                                                        <span className="text-sm font-bold text-mustard-gold">€{parseFloat(share).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                                        <span className="text-sm font-bold text-mustard-gold">€{share.toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                                     </div>
                                                 );
-                                            })}
+                                                });
+                                            })()}
                                         </div>
                                     </div>
                                 )}

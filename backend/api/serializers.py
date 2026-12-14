@@ -18,6 +18,21 @@ def _get_profile_picture_url(profile, request=None):
     return None
 
 
+
+class PercentageField(serializers.DecimalField):
+    """Decimal percentage with up to 10 decimal places, shown without trailing zeros (16.66, 16.6666666667)."""
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault('max_digits', 15)
+        kwargs.setdefault('decimal_places', 10)
+        super().__init__(**kwargs)
+
+    def to_representation(self, value):
+        rep = super().to_representation(value)
+        if isinstance(rep, str) and '.' in rep:
+            rep = rep.rstrip('0').rstrip('.')
+        return rep
+
 class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Service
@@ -214,7 +229,7 @@ class UserSerializer(serializers.ModelSerializer):
     can_manage_assets = serializers.BooleanField(source='profile.can_manage_assets', read_only=True)
     can_add_asset = serializers.BooleanField(source='profile.can_add_asset', read_only=True)
     is_owner = serializers.BooleanField(source='profile.is_owner', read_only=True)
-    profit_percentage = serializers.DecimalField(source='profile.profit_percentage', max_digits=5, decimal_places=2, read_only=True)
+    profit_percentage = PercentageField(source='profile.profit_percentage', read_only=True)
     email_notifications = serializers.BooleanField(source='profile.email_notifications', read_only=True)
     notify_new_event = serializers.BooleanField(source='profile.notify_new_event', read_only=True)
     notify_quote_accepted = serializers.BooleanField(source='profile.notify_quote_accepted', read_only=True)
@@ -278,7 +293,7 @@ class CreateUserSerializer(serializers.ModelSerializer):
     can_manage_assets = serializers.BooleanField(required=False, default=False)
     can_add_asset = serializers.BooleanField(required=False, default=False)
     is_owner = serializers.BooleanField(required=False, default=False)
-    profit_percentage = serializers.DecimalField(required=False, default=0, max_digits=5, decimal_places=2)
+    profit_percentage = PercentageField(required=False, default=0, min_value=0, max_value=100)
 
     class Meta:
         model = User
@@ -400,7 +415,7 @@ class AdminUpdateUserSerializer(serializers.ModelSerializer):
     can_manage_assets = serializers.BooleanField(source='profile.can_manage_assets', required=False)
     can_add_asset = serializers.BooleanField(source='profile.can_add_asset', required=False)
     is_owner = serializers.BooleanField(source='profile.is_owner', required=False)
-    profit_percentage = serializers.DecimalField(source='profile.profit_percentage', max_digits=5, decimal_places=2, required=False)
+    profit_percentage = PercentageField(source='profile.profit_percentage', min_value=0, max_value=100, required=False)
     password = serializers.CharField(write_only=True, required=False, min_length=10)
 
     class Meta:

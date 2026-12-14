@@ -4,7 +4,7 @@ from unittest.mock import patch
 from django.contrib.auth.models import User
 from django.core import mail
 from django.core.cache import cache
-from django.test import override_settings
+from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
@@ -143,3 +143,36 @@ class ContactEmailTests(APITestCase):
         self.assertEqual(message.reply_text, '')
         self.assertEqual(message.replies, [])
         self.assertIsNone(message.replied_at)
+
+
+class ProfitShareAllocationTests(SimpleTestCase):
+    def _alloc(self, amount, pcts):
+        from decimal import Decimal
+        from .views import _allocate_profit_shares
+        return _allocate_profit_shares(Decimal(amount), [Decimal(p) for p in pcts])
+
+    def test_six_equal_owners_split_600_into_100_each(self):
+        from decimal import Decimal
+        shares = self._alloc('600', ['16.6666666667'] * 6)
+        self.assertEqual(shares, [Decimal('100.00')] * 6)
+
+    def test_six_equal_owners_uneven_amount_sums_exactly(self):
+        from decimal import Decimal
+        shares = self._alloc('1000', ['16.6666666667'] * 6)
+        self.assertEqual(sum(shares), Decimal('1000.00'))
+        self.assertTrue(max(shares) - min(shares) <= Decimal('0.01'))
+
+    def test_shares_follow_each_owners_own_percentage(self):
+        from decimal import Decimal
+        shares = self._alloc('600', ['16.66'] * 6)
+        self.assertEqual(shares, [Decimal('99.96')] * 6)
+
+    def test_negative_profit_sums_exactly(self):
+        from decimal import Decimal
+        shares = self._alloc('-1000', ['16.6666666667'] * 6)
+        self.assertEqual(sum(shares), Decimal('-1000.00'))
+
+    def test_partial_percentages_are_not_scaled_up(self):
+        from decimal import Decimal
+        shares = self._alloc('600', ['25', '25'])
+        self.assertEqual(shares, [Decimal('150.00'), Decimal('150.00')])
