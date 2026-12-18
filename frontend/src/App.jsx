@@ -44,9 +44,11 @@ import TravelRates from './pages/admin/TravelRates';
 import ProfitSplit from './pages/admin/ProfitSplit';
 import Reviews from './pages/admin/Reviews';
 
-function App() {
+// Everything inside the router. Shared by the browser entry (App) and the
+// build-time pre-renderer (entry-server.jsx), which wraps it in a StaticRouter.
+export function AppContent() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <AuthProvider>
         <ToastProvider>
@@ -135,6 +137,14 @@ function App() {
           </ErrorBoundary>
         </ToastProvider>
       </AuthProvider>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   );
 }

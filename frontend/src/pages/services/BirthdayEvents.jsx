@@ -90,14 +90,14 @@ const BirthdayEvents = () => {
                     content="Looking for birthday party planners in Ireland? Crystal Events offers themed decorations, catering, entertainment, and complete event management for unforgettable celebrations."
                 />
                 <meta name="robots" content="index, follow" />
-                <link rel="canonical" href="https://crystaleventsie.com/services/birthday-events" />
+                <link rel="canonical" href="https://www.crystaleventsie.com/services/birthday-events" />
                 <meta property="og:title" content="Birthday Party Planners in Ireland | Crystal Events" />
                 <meta
                     property="og:description"
                     content="Looking for birthday party planners in Ireland? Crystal Events offers themed decorations, catering, entertainment, and complete event management for unforgettable celebrations."
                 />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://crystaleventsie.com/services/birthday-events" />
+                <meta property="og:url" content="https://www.crystaleventsie.com/services/birthday-events" />
             </Helmet>
 
             <div className="font-sans text-white">

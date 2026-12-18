@@ -83,14 +83,14 @@ const WeddingPlanning = () => {
                     content="Premium wedding planning services in Ireland. We provide complete solutions including decoration, catering, photography, and entertainment."
                 />
                 <meta name="robots" content="index, follow" />
-                <link rel="canonical" href="https://crystaleventsie.com/services/wedding-planning" />
+                <link rel="canonical" href="https://www.crystaleventsie.com/services/wedding-planning" />
                 <meta property="og:title" content="Wedding Planning Services in Ireland | Crystal Events" />
                 <meta
                     property="og:description"
                     content="Premium wedding planning services in Ireland. We provide complete solutions including decoration, catering, photography, and entertainment."
                 />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://crystaleventsie.com/services/wedding-planning" />
+                <meta property="og:url" content="https://www.crystaleventsie.com/services/wedding-planning" />
             </Helmet>
 
             <div className="font-sans text-white">

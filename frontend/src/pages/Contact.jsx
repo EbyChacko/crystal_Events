@@ -67,11 +67,11 @@ const Contact = () => {
             <title>Contact Crystal Events | Wedding & Event Enquiries Ireland</title>
             <meta name="description" content="Get in touch with Crystal Events to plan your dream wedding or event in Ireland. Call, email, or send a message — we'd love to hear from you." />
             <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://crystaleventsie.com/contact" />
+            <link rel="canonical" href="https://www.crystaleventsie.com/contact" />
             <meta property="og:title" content="Contact Crystal Events | Wedding & Event Enquiries Ireland" />
             <meta property="og:description" content="Get in touch with Crystal Events to plan your dream wedding or event in Ireland. Call, email, or send a message — we'd love to hear from you." />
             <meta property="og:type" content="website" />
-            <meta property="og:url" content="https://crystaleventsie.com/contact" />
+            <meta property="og:url" content="https://www.crystaleventsie.com/contact" />
         </Helmet>
 
         <div className="font-sans relative overflow-hidden section-gold-glow">

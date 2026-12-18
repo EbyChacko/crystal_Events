@@ -2,60 +2,96 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/logo.png" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#C9A84C" />
 
-    <!-- Default SEO (overridden per-page by react-helmet-async) -->
+    <!-- Fallback title for client-only pages (admin). Each public page's own
+         title, description, canonical and Open Graph tags are injected at
+         the app-head placeholder below by scripts/prerender.mjs at build time. -->
     <title>Crystal Events Ireland | Luxury Wedding &amp; Event Planners</title>
-    <meta name="description" content="Crystal Events — premium wedding and event planners in Ireland and the UK. Creating unforgettable weddings, corporate events, and celebrations with elegance and precision." />
-    <meta name="keywords" content="wedding planner Ireland, event planner Galway, stage decoration Ireland, catering Ireland, corporate events, birthday party planner, live music DJ Ireland, Indian wedding planner Ireland" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://crystaleventsie.com/" />
+    <!--app-head-->
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <!-- Site-wide social defaults (pages add their own og:title / og:description / og:url) -->
     <meta property="og:site_name" content="Crystal Events Ireland" />
-    <meta property="og:title" content="Crystal Events Ireland | Luxury Wedding &amp; Event Planners" />
-    <meta property="og:description" content="Crystal Events — premium wedding and event planners in Ireland and the UK." />
-    <meta property="og:url" content="https://crystaleventsie.com/" />
-    <meta property="og:image" content="https://crystaleventsie.com/logo.png" />
     <meta property="og:locale" content="en_IE" />
-
-    <!-- Twitter Card -->
+    <meta property="og:image" content="https://www.crystaleventsie.com/logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Crystal Events Ireland | Luxury Wedding &amp; Event Planners" />
-    <meta name="twitter:description" content="Crystal Events — premium wedding and event planners in Ireland and the UK." />
-    <meta name="twitter:image" content="https://crystaleventsie.com/logo.png" />
+    <meta name="twitter:image" content="https://www.crystaleventsie.com/logo.png" />
 
     <!-- Local Business Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "EventPlanningService",
-      "name": "Crystal Events Ireland",
-      "url": "https://crystaleventsie.com",
-      "logo": "https://crystaleventsie.com/logo.png",
-      "description": "Premium wedding and event planning company in Ireland offering weddings, corporate events, stage decoration, catering, live music, and birthday celebrations.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ballinasloe",
-        "addressRegion": "County Galway",
-        "addressCountry": "IE"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Ireland"
-      },
-      "serviceType": [
-        "Wedding Planning",
-        "Corporate Event Planning",
-        "Birthday Event Planning",
-        "Stage Decoration",
-        "Catering",
-        "Live Music and DJ"
-      ],
-      "sameAs": []
+      "@graph": [
+        {
+          "@type": "EventPlanningService",
+          "@id": "https://www.crystaleventsie.com/#business",
+          "name": "Crystal Events Ireland",
+          "alternateName": "Crystal Events Management",
+          "url": "https://www.crystaleventsie.com/",
+          "logo": "https://www.crystaleventsie.com/logo.png",
+          "image": "https://www.crystaleventsie.com/logo.png",
+          "description": "Wedding and event planning company based in Ballinasloe, County Galway, serving Ireland and the UK: Indian, Kerala, Irish and multicultural weddings, corporate events, birthday parties, stage decoration, catering, and live music and DJ.",
+          "email": "info@crystaleventsie.com",
+          "telephone": "+353892331060",
+          "address": [
+            {
+              "@type": "PostalAddress",
+              "addressLocality": "Ballinasloe",
+              "addressRegion": "County Galway",
+              "addressCountry": "IE"
+            },
+            {
+              "@type": "PostalAddress",
+              "addressLocality": "Redhill",
+              "addressCountry": "GB"
+            }
+          ],
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "telephone": "+353892331060",
+              "areaServed": "IE",
+              "availableLanguage": ["English"]
+            },
+            {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "telephone": "+447436586579",
+              "areaServed": "GB",
+              "availableLanguage": ["English"]
+            }
+          ],
+          "areaServed": [
+            { "@type": "Country", "name": "Ireland" },
+            { "@type": "Country", "name": "United Kingdom" }
+          ],
+          "serviceType": [
+            "Wedding Planning",
+            "Indian Wedding Planning",
+            "Corporate Event Planning",
+            "Birthday Event Planning",
+            "Stage Decoration",
+            "Catering",
+            "Live Music and DJ"
+          ],
+          "sameAs": [
+            "https://www.facebook.com/redhillcrystalevents",
+            "https://instagram.com/irl_crystalevents"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.crystaleventsie.com/#website",
+          "url": "https://www.crystaleventsie.com/",
+          "name": "Crystal Events Ireland",
+          "publisher": { "@id": "https://www.crystaleventsie.com/#business" },
+          "inLanguage": "en-IE"
+        }
+      ]
     }
     </script>
 

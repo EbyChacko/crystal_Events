@@ -178,11 +178,11 @@ const About = () => {
                 <title>About Crystal Events | Event Management Company in Ireland</title>
                 <meta name="description" content="Learn about Crystal Events, a premium event management company in Ireland specializing in weddings, corporate events, and cultural celebrations." />
                 <meta name="robots" content="index, follow" />
-                <link rel="canonical" href="https://crystaleventsie.com/about" />
+                <link rel="canonical" href="https://www.crystaleventsie.com/about" />
                 <meta property="og:title" content="About Crystal Events | Event Management Company in Ireland" />
                 <meta property="og:description" content="Learn about Crystal Events, a premium event management company in Ireland specializing in weddings, corporate events, and cultural celebrations." />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://crystaleventsie.com/about" />
+                <meta property="og:url" content="https://www.crystaleventsie.com/about" />
             </Helmet>
             <div className="font-sans text-white">
 

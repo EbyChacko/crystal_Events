@@ -1,8 +1,19 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/services/wedding-planning", "destination": "/services/wedding-planning/index.html" },
+    { "source": "/services/birthday-events", "destination": "/services/birthday-events/index.html" },
+    { "source": "/services/corporate-events", "destination": "/services/corporate-events/index.html" },
+    { "source": "/services/stage-decoration", "destination": "/services/stage-decoration/index.html" },
+    { "source": "/services/live-music-dj", "destination": "/services/live-music-dj/index.html" },
+    { "source": "/services/catering", "destination": "/services/catering/index.html" },
+    { "source": "/gallery", "destination": "/gallery/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/admin", "destination": "/app.html" },
+    { "source": "/admin/:path*", "destination": "/app.html" }
   ]
 }
