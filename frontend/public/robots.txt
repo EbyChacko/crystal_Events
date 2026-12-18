@@ -1,8 +1,7 @@
+# Crystal Events Ireland - https://www.crystaleventsie.com
+# All search engines and AI assistants may read the public site.
 User-agent: *
 Allow: /
+Disallow: /admin
 
-# Block admin panel from all crawlers
-Disallow: /admin/
-Disallow: /admin/*
-
-Sitemap: https://crystaleventsie.com/sitemap.xml
+Sitemap: https://www.crystaleventsie.com/sitemap.xml

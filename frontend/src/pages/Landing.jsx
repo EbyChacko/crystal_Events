@@ -29,11 +29,11 @@ const Landing = () => {
             <title>Crystal Events Ireland | Luxury Wedding & Event Planners</title>
             <meta name="description" content="Crystal Events — premium wedding and event planners in Ireland and the UK. Creating unforgettable weddings, corporate events, and celebrations with elegance and precision." />
             <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://crystaleventsie.com/" />
+            <link rel="canonical" href="https://www.crystaleventsie.com/" />
             <meta property="og:title" content="Crystal Events Ireland | Luxury Wedding & Event Planners" />
             <meta property="og:description" content="Crystal Events — premium wedding and event planners in Ireland and the UK." />
             <meta property="og:type" content="website" />
-            <meta property="og:url" content="https://crystaleventsie.com/" />
+            <meta property="og:url" content="https://www.crystaleventsie.com/" />
         </Helmet>
 
         <div className="font-sans text-deep-teal">

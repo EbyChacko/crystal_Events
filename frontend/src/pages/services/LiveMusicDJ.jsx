@@ -87,14 +87,14 @@ const LiveMusicDJ = () => {
                     content="Professional DJ, live music, and sound system services in Ireland. Crystal Events provides lighting, sound, and entertainment for weddings, parties, and corporate events."
                 />
                 <meta name="robots" content="index, follow" />
-                <link rel="canonical" href="https://crystaleventsie.com/services/live-music-dj" />
+                <link rel="canonical" href="https://www.crystaleventsie.com/services/live-music-dj" />
                 <meta property="og:title" content="DJ, Live Music & Sound Services in Ireland | Crystal Events" />
                 <meta
                     property="og:description"
                     content="Professional DJ, live music, and sound system services in Ireland. Crystal Events provides lighting, sound, and entertainment for weddings, parties, and corporate events."
                 />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://crystaleventsie.com/services/live-music-dj" />
+                <meta property="og:url" content="https://www.crystaleventsie.com/services/live-music-dj" />
             </Helmet>
 
             <div className="font-sans text-white">

@@ -97,14 +97,14 @@ const CorporateEvents = () => {
                     content="Professional corporate event management services in Ireland. Crystal Events specializes in conferences, product launches, team events, and corporate celebrations."
                 />
                 <meta name="robots" content="index, follow" />
-                <link rel="canonical" href="https://crystaleventsie.com/services/corporate-events" />
+                <link rel="canonical" href="https://www.crystaleventsie.com/services/corporate-events" />
                 <meta property="og:title" content="Corporate Event Management Ireland | Crystal Events" />
                 <meta
                     property="og:description"
                     content="Professional corporate event management services in Ireland. Crystal Events specializes in conferences, product launches, team events, and corporate celebrations."
                 />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://crystaleventsie.com/services/corporate-events" />
+                <meta property="og:url" content="https://www.crystaleventsie.com/services/corporate-events" />
             </Helmet>
 
             <div className="font-sans text-white">

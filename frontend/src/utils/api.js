@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const isProd = window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+// Guarded so this module can also be imported during build-time pre-rendering (no window in Node).
+const isProd = typeof window === 'undefined' || (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1');
 export const API_BASE_URL = isProd ? 'https://crystal-events-backend.onrender.com/api' : 'http://127.0.0.1:8000/api';
 export const AUTH_BASE_URL = isProd ? 'https://crystal-events-backend.onrender.com/api/auth' : 'http://127.0.0.1:8000/api/auth';
 

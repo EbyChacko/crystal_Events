@@ -76,14 +76,14 @@ const StageDecoration = () => {
                     content="Looking for stage decoration in Ireland? Crystal Events offers custom wedding, birthday, and corporate stage designs with lighting, themes, and premium setups across Ireland."
                 />
                 <meta name="robots" content="index, follow" />
-                <link rel="canonical" href="https://crystaleventsie.com/services/stage-decoration" />
+                <link rel="canonical" href="https://www.crystaleventsie.com/services/stage-decoration" />
                 <meta property="og:title" content="Stage Decoration Services in Ireland | Crystal Events" />
                 <meta
                     property="og:description"
                     content="Looking for stage decoration in Ireland? Crystal Events offers custom wedding, birthday, and corporate stage designs with lighting, themes, and premium setups across Ireland."
                 />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://crystaleventsie.com/services/stage-decoration" />
+                <meta property="og:url" content="https://www.crystaleventsie.com/services/stage-decoration" />
             </Helmet>
 
             <div className="font-sans text-white">

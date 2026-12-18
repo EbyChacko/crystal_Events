@@ -129,11 +129,11 @@ const Gallery = () => {
             <title>Event Gallery — Weddings, Parties & Celebrations | Crystal Events</title>
             <meta name="description" content="Browse Crystal Events' gallery of weddings, corporate galas, birthday celebrations, and more across Ireland and the UK." />
             <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://crystaleventsie.com/gallery" />
+            <link rel="canonical" href="https://www.crystaleventsie.com/gallery" />
             <meta property="og:title" content="Event Gallery — Weddings, Parties & Celebrations | Crystal Events" />
             <meta property="og:description" content="Browse Crystal Events' gallery of weddings, corporate galas, birthday celebrations, and more across Ireland and the UK." />
             <meta property="og:type" content="website" />
-            <meta property="og:url" content="https://crystaleventsie.com/gallery" />
+            <meta property="og:url" content="https://www.crystaleventsie.com/gallery" />
         </Helmet>
 
         <div className="text-white font-sans">

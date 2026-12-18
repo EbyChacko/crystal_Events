@@ -89,11 +89,11 @@ const Services = () => {
                     content="Explore Crystal Events' bespoke event services in Ireland — wedding planning, stage decoration, catering, photography, live music, and more."
                 />
                 <meta name="robots" content="index, follow" />
-                <link rel="canonical" href="https://crystaleventsie.com/services" />
+                <link rel="canonical" href="https://www.crystaleventsie.com/services" />
                 <meta property="og:title" content="Event Planning Services in Ireland | Crystal Events" />
                 <meta property="og:description" content="Explore Crystal Events' bespoke event services in Ireland — wedding planning, stage decoration, catering, photography, live music, and more." />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://crystaleventsie.com/services" />
+                <meta property="og:url" content="https://www.crystaleventsie.com/services" />
             </Helmet>
 
             <div className="font-sans text-white">
