@@ -7,7 +7,7 @@ import {
     PlusCircle, MinusCircle, Download, Percent, Plus, Image as ImageIcon, Link as LinkIcon, Upload,
     Send, Check, DollarSign, Link2, RefreshCw, Briefcase, Info, Edit2, Printer, Utensils, SlidersHorizontal
 } from 'lucide-react';
-import api, { API_BASE_URL, downloadPdf } from '../../utils/api';
+import api, { downloadPdf } from '../../utils/api';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import FoodMenuForm from '../../components/events/FoodMenuForm';
@@ -2865,6 +2865,7 @@ const EventDetails = () => {
 /* ── Logbook Entry Component ─────────────────────────────────────── */
 
 const LogbookEntry = ({ entry, isFirst, isLast, eventId, logIdx, isSuperUser, onDeleteEntry }) => {
+    const { addToast } = useToast();
     const [expanded, setExpanded] = useState(isFirst);
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
@@ -2977,9 +2978,7 @@ const LogbookEntry = ({ entry, isFirst, isLast, eventId, logIdx, isSuperUser, on
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
-                                const token = localStorage.getItem('access_token');
-                                const url = `${API_BASE_URL}/events/${eventId}/invoice/pdf/?token=${token}&logIdx=${logIdx}`;
-                                window.open(url, '_blank');
+                                downloadPdf(`/events/${eventId}/invoice/pdf/?logIdx=${logIdx}`).catch(() => addToast('Failed to download invoice', 'error'));
                             }}
                             className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 rounded-lg transition-colors border border-indigo-500/30 text-xs font-medium"
                         >
@@ -2990,9 +2989,7 @@ const LogbookEntry = ({ entry, isFirst, isLast, eventId, logIdx, isSuperUser, on
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
-                                const token = localStorage.getItem('access_token');
-                                const url = `${API_BASE_URL}/events/${eventId}/refund/pdf/?token=${token}&logIdx=${logIdx}`;
-                                window.open(url, '_blank');
+                                downloadPdf(`/events/${eventId}/refund/pdf/?logIdx=${logIdx}`).catch(() => addToast('Failed to download credit note', 'error'));
                             }}
                             className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg transition-colors border border-rose-500/30 text-xs font-medium"
                         >

@@ -65,15 +65,22 @@ api.interceptors.response.use(
 
 /**
  * Download a PDF from an authenticated endpoint without leaking the JWT in the URL.
- * Opens the PDF in a new tab (inline) or triggers a download.
+ * Saves the file through a temporary link: window.open() after an await is
+ * blocked as a pop-up by mobile browsers.
  */
 export async function downloadPdf(path, filename) {
     try {
         const res = await api.get(path, { responseType: 'blob' });
-        const blob = new Blob([res.data], { type: 'application/pdf' });
-        const url = window.URL.createObjectURL(blob);
-        window.open(url, '_blank');
-        // Clean up after a delay to allow the tab to load
+        const serverName = /filename="([^"]+)"/.exec(res.headers['content-disposition'] || '')?.[1];
+        const fallbackName = `${path.split('?')[0].split('/').filter(Boolean).join('_')}.pdf`;
+        const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename || serverName || fallbackName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        // Clean up after a delay so the browser can finish saving
         setTimeout(() => window.URL.revokeObjectURL(url), 60000);
     } catch (err) {
         console.error('PDF download failed:', err);

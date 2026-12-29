@@ -7,7 +7,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
-import api, { API_BASE_URL } from '../../utils/api';
+import api, { downloadPdf } from '../../utils/api';
 import Pagination from '../../components/admin/Pagination';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../utils/constants';
 import { inputClass, selectClass } from '../../utils/classes';
@@ -261,6 +261,11 @@ const Financials = () => {
         } else {
             setFormData({ ...formData, [name]: value });
         }
+    };
+
+    const handleInvoice = (t) => {
+        const query = t.logIdx !== undefined ? `?logIdx=${t.logIdx}` : '';
+        downloadPdf(`/events/${t.originalId}/invoice/pdf/${query}`).catch(() => addToast('Failed to download invoice', 'error'));
     };
 
     const handleEdit = (transaction) => {
@@ -753,11 +758,7 @@ const Financials = () => {
                                                                     title="View Event">
                                                                     <ExternalLink size={16} />
                                                                 </button>
-                                                                <button onClick={() => {
-                                                                    const token = localStorage.getItem('access_token');
-                                                                    const url = `${API_BASE_URL}/events/${t.originalId}/invoice/pdf/?token=${token}${t.logIdx !== undefined ? `&logIdx=${t.logIdx}` : ''}`;
-                                                                    window.open(url, '_blank');
-                                                                }}
+                                                                <button onClick={() => handleInvoice(t)}
                                                                     className="p-1.5 text-gray-400 hover:text-mustard-gold hover:bg-mustard-gold/10 rounded-lg transition-colors"
                                                                     title="Download Invoice">
                                                                     <Download size={16} />
@@ -859,11 +860,7 @@ const Financials = () => {
                                                             className="flex items-center gap-1 px-2.5 py-1 text-xs text-gray-400 hover:text-emerald-400 bg-white/5 hover:bg-emerald-500/10 rounded-lg transition-colors border border-white/5">
                                                             <ExternalLink size={12} /> Event
                                                         </button>
-                                                        <button onClick={() => {
-                                                            const token = localStorage.getItem('access_token');
-                                                            const url = `${API_BASE_URL}/events/${t.originalId}/invoice/pdf/?token=${token}${t.logIdx !== undefined ? `&logIdx=${t.logIdx}` : ''}`;
-                                                            window.open(url, '_blank');
-                                                        }} title="Download Invoice"
+                                                        <button onClick={() => handleInvoice(t)} title="Download Invoice"
                                                             className="flex items-center gap-1 px-2.5 py-1 text-xs text-gray-400 hover:text-mustard-gold bg-white/5 hover:bg-mustard-gold/10 rounded-lg transition-colors border border-white/5">
                                                             <Download size={12} /> Invoice
                                                         </button>
